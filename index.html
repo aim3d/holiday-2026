@@ -99,145 +99,32 @@ body.frame{background:var(--night)}
 body.frame .cover{min-height:0;padding:0;display:block}
 body.frame .cover svg{width:100vw;cursor:default}
 body.frame .cover-actions,body.frame main,body.frame .close{display:none}
+
+.cover-actions{opacity:1;transition:none}
+.cover-actions[hidden]{display:none}
+.cover-actions{height:auto;min-height:64px;flex-wrap:wrap;gap:6px 20px;margin-top:14px}
+.btn{white-space:nowrap}
+#scene{outline:none}
+.topbar{background:var(--night);color:#fff;padding:14px 20px}
+.topbar div{max-width:1040px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;font:400 21px/1.2 var(--serif)}
+.topbar a{font:500 15px/1 var(--sans);color:var(--gold-lt);text-decoration:none}
+.topbar a:hover{text-decoration:underline}
+.close .back{display:inline-block;margin-top:34px;font:600 15.5px/1 var(--sans);padding:12px 18px;border:1.5px solid var(--gold-lt);border-radius:999px;color:var(--gold-lt);text-decoration:none}
+.close .back:hover{background:var(--gold-lt);color:var(--deep)}
 </style>
 </head>
-<body>
+<body style="background:#0C2340">
 
 <header class="cover" id="card">
-  <svg id="scene" viewBox="0 0 600 400" role="img" aria-label="An envelope opens and a card rises out of it. The card reads: Merry Christmas and a Happy New Year, from the AIM-3D Lab at the University of Notre Dame." tabindex="0"></svg>
-  <div class="cover-actions" id="actions">
-    <a class="btn" href="#year">Read our 2026 in review</a>
-    <button class="btn quiet" id="replay" type="button">Open the card again</button>
+  <svg id="scene" viewBox="0 0 600 400" role="button" aria-label="A sealed envelope from the AIM-3D Lab at Notre Dame. Select it to open your card." tabindex="0"></svg>
+  <div class="cover-actions" id="before">
+    <button class="btn" id="open" type="button">Open your card</button>
+  </div>
+  <div class="cover-actions" id="after" hidden>
+    <a class="btn" href="review.html">Read our 2026 in review</a>
+    <button class="btn quiet" id="replay" type="button">Close the card</button>
   </div>
 </header>
-
-<main class="report" id="year">
-  <div class="thread">
-
-    <section class="stop">
-      <span class="node dot" aria-hidden="true"></span>
-      <h1>AIM-3D Lab at Notre Dame</h1>
-      <p class="sub">2026, our first full year</p>
-      <p class="salute">Dear Friends, Colleagues, Sponsors, and Partners,</p>
-      <p>As 2026 draws to a close, we are delighted to share the achievements of the first full year of the <a href="https://sites.nd.edu/aim3d/">AIM-3D Lab at the University of Notre Dame</a>.</p>
-      <p>This year has been particularly significant for our institutional development. We began 2026 as a <a href="https://franco.nd.edu/research/research-innovation-collaboratives/modeling-democracy-with-ai/">Research Innovation Collaborative and Strategic Team Lab</a> of the Franco Family Institute for Liberal Arts and the Public Good and are concluding the year as a <a href="https://kellogg.nd.edu/aim-3d-lab">Policy and Practice Research Lab</a> of the Kellogg Institute for International Studies.</p>
-      <p>We extend our special gratitude to both institutes for their trust in our vision and generous support of our research and institutional development. We are also deeply grateful to the Notre Dame Democracy Initiative and the Lucy Family Institute for Data &amp; Society for supporting our efforts to advance AI-driven research on democracy.</p>
-      <p>During this year we have made substantial progress across all three pillars of the AIM-3D Lab.</p>
-    </section>
-
-    <section class="stop">
-      <span class="node" aria-hidden="true">1</span>
-      <h2>AIM-3D Modeling Tools</h2>
-      <p>During our first full year, we developed a series of novel AI-based methodologies for modeling and forecasting democratic development and decline, integrating advances in AI and machine learning with substantive theories of democratization.</p>
-
-      <h3>2026 Research Achievements</h3>
-      <ul class="ledger">
-        <li><b>14</b><span>research papers prepared, advancing AI-based methodologies for modeling complex social and political phenomena.</span></li>
-        <li><b>7</b><span>papers published, including three at premier computer science, AI and machine learning conferences (NeurIPS, ICML, and KDD).</span></li>
-        <li><b>7</b><span>manuscripts submitted to leading scientific journals and conferences.</span></li>
-        <li><b>7</b><span>papers made publicly available as arXiv preprints, contributing to open science and knowledge dissemination.</span></li>
-        <li><b>9</b><span>scientific conferences where our research was presented, including three premier computer science venues (NeurIPS, ICML, and KDD), two major political science venues (APSA and MPSA), and specialized conferences in artificial intelligence, network science, reliability modeling, and democracy studies.</span></li>
-      </ul>
-
-      <details>
-        <summary>2026 Methodological Achievements</summary>
-        <ul class="plain">
-          <li><strong>Data collection, curation, and integration</strong>Development of an integrated cross-national longitudinal database combining V-Dem democracy indicators with political, social, economic, conflict-related, geographic, demographic, environmental, and historical indicators.</li>
-          <li><strong>Addressing data redundancy</strong>Development of complementary statistical and machine learning approaches to identify original indicators and reduce redundancy within and across datasets.</li>
-          <li><strong>Theory-driven dimensionality reduction</strong>Application of confirmatory factor analysis (CFA) to develop theoretically informed measures of complex political and socioeconomic phenomena.</li>
-          <li><strong>Machine learning-based dimensionality reduction</strong>Development of ML-based approaches to identifying latent dimensions and constructing new composite indicators.</li>
-          <li><strong>Advanced AI-based causal modeling</strong>Development of innovative computational methodologies and tools for causal discovery, dynamic causal inference, identification of causal drivers and mechanisms, and estimation of nonlinear functional relationships.</li>
-          <li><strong>Predictive modeling and forecasting</strong>Development of neural network-based models for multi-horizon forecasting of democratic development and decline, empirical testing of democratization theories, and interpretation of model predictions.</li>
-        </ul>
-      </details>
-
-      <div class="links">
-        <a href="https://sites.nd.edu/aim3d/modeling-tools/">Explore our Modeling Tools</a>
-        <a href="https://sites.nd.edu/aim3d/publications/">Explore our Publications</a>
-      </div>
-    </section>
-
-    <section class="stop">
-      <span class="node" aria-hidden="true">2</span>
-      <h2>AIM-3D Public Portal</h2>
-      <p>With the support of the Notre Dame Democracy Initiative through its Democracy Catalyst Grant, we developed the first prototype of the <a href="https://aim3d.github.io/aim3d-explorer/">AIM-3D Public Portal</a>.</p>
-      <p>The prototype represents an important step toward making advanced AI-based modeling and forecasting of democratic development and decline accessible to researchers, policymakers, and the broader public.</p>
-
-      <h3>2026 Public Portal Achievements</h3>
-      <p>The prototype provides interactive access to the results of two AI-based longitudinal models of democratic development, covering 1900–2023 (59 variables) and 1970–2021 (81 variables), through six analytical modules:</p>
-      <ul class="plain two">
-        <li><strong>Causal Structure</strong>Exploration of the overall structure of causal relationships between democratic, political, and socioeconomic indicators through interactive adjacency matrices.</li>
-        <li><strong>Causal Relationships</strong>Detailed examination of individual causal relationships, including their direction, strength, functional form, and robustness across model runs.</li>
-        <li><strong>Nonlinear Effects</strong>Interactive exploration of nonlinear causal relationships, identifying thresholds, saturation effects, and variations in causal effects across different political contexts.</li>
-        <li><strong>Country-Specific Forecasts</strong>Exploration of forecasts for individual countries and indicators across 1-, 3-, 5-, and 10-year horizons, including uncertainty estimates and model accuracy assessments.</li>
-        <li><strong>Cross-National Interdependencies</strong>Exploration of how geographical proximity, trade relationships, and AI-identified connections between countries contribute to forecasting democratic development.</li>
-        <li><strong>What-If Scenario Analysis</strong>Exploration of how hypothetical changes in individual indicators affect the predicted dynamics of other indicators in a particular country.</li>
-      </ul>
-      <p>Our long-term vision is to create an open-source ecosystem that empowers users to explore data, develop their own models, generate forecasts, and advance our collective understanding of democratic change.</p>
-      <div class="links">
-        <a href="https://aim3d.github.io/aim3d-explorer/">Explore the AIM-3D Public Portal Prototype</a>
-      </div>
-    </section>
-
-    <section class="stop">
-      <span class="node" aria-hidden="true">3</span>
-      <h2>AIM-3D Knowledge Network</h2>
-      <p>Throughout 2026, we continued building an interdisciplinary and international research community at the intersection of artificial intelligence, data science, and democracy studies.</p>
-
-      <h3>Computational Political Science for Democracy (CPS4D) Working Group</h3>
-      <p>We organized six CPS4D Working Group seminars in 2026, reaching a milestone of ten seminars since the establishment of the Working Group in 2025.</p>
-      <p>The Working Group continues to provide a platform for interdisciplinary dialogue, methodological exchange, and scientific collaboration among Notre Dame faculty, graduate students, and early-career researchers.</p>
-
-      <h3>International Scientific Collaboration</h3>
-      <p>Throughout 2026, we actively engaged with international research communities across computer science, artificial intelligence, machine learning, network science, and political science. Our participation in premier computer science and AI conferences (NeurIPS, ICML, and KDD), major political science conferences (APSA and MPSA), and specialized scientific venues (Sunbelt, ISSAT RQD) provided opportunities to disseminate our research, exchange methodological innovations, establish new scientific connections, and foster interdisciplinary collaboration.</p>
-      <p>We also organized a dedicated AIM-3D panel at the MPSA Annual Conference, contributing to the integration of advanced computational methodologies into political science research.</p>
-
-      <h3>AIM4D International Conference</h3>
-      <p>The culmination of our efforts to build an international interdisciplinary research community was the inaugural International Conference on AI-Driven Modeling &amp; Forecasting for Democratic Development (AIM4D), which we convened at the University of Notre Dame on October 15–17, 2026.</p>
-      <p>The conference brought together scholars from different disciplines, institutions, and countries to discuss methodological innovations, theoretical advances, and new opportunities for AI-driven research on democracy.</p>
-      <div class="links">
-        <a href="https://sites.nd.edu/aim3d/knowledge-network/">Explore our Knowledge Network</a>
-        <a href="https://sites.nd.edu/aim3d/knowledge-network/cps4d-working-group/">Explore the CPS4D Working Group</a>
-      </div>
-    </section>
-
-    <section class="stop">
-      <span class="node dot" aria-hidden="true"></span>
-      <h2>Looking Forward to 2027</h2>
-      <p>Building on the achievements of our first full year, we look forward to advancing all three pillars of the AIM-3D Lab, expanding our research agenda, developing new institutional partnerships, and strengthening our international research community.</p>
-      <p>Our major initiatives for 2027 include:</p>
-      <ul class="plain">
-        <li><strong>Special Issue in <em>Democratization</em></strong>Development of a special issue in the journal <em>Democratization</em> as a major scholarly outcome of the inaugural AIM4D International Conference.</li>
-        <li><strong>Second AIM4D International Conference</strong>Preparation for the second international conference, to be held in 2028, building on the achievements and scientific agenda of the inaugural AIM4D Conference at Notre Dame in 2026.</li>
-        <li><strong>Special Panel at the 2027 World Congress of Political Science</strong>Organization of a dedicated panel in collaboration with the journal <em>Democratization</em> at the flagship international conference of the International Political Science Association (IPSA), bringing the scientific agenda of AIM4D to the broader international political science community.</li>
-        <li><strong>AIM4D Regional Conference in Rome</strong>Strengthening collaboration between V-Dem and AIM-3D as a V-Dem spin-off initiative, addressing current challenges in democracy research and advancing country-specific AI-based forecasts, qualitative validation by country experts, and policy brief development. The conference will be held as a pre-conference to the 2027 IPSA World Congress of Political Science.</li>
-        <li><strong>Washington, D.C., Workshop</strong>Organization of a workshop in collaboration with the Keough School's Washington, D.C., team to strengthen engagement with the policy community and federal agencies and explore opportunities for AI-driven research on democracy.</li>
-        <li><strong>Continuation and Expansion of the CPS4D Working Group</strong>Continuing our interdisciplinary seminar series and expanding its format to facilitate AI-assisted research, methodological exchange, and scientific collaboration across Notre Dame.</li>
-        <li><strong>Launch of AIM-Clinic</strong>Establishment of a new initiative providing AI, machine learning, and advanced data analytics consulting to Notre Dame faculty, postdoctoral researchers, and graduate students, with research outcomes presented at the CPS4D Working Group seminars.</li>
-      </ul>
-    </section>
-
-    <section class="stop" style="padding-bottom:24px">
-      <span class="node dot" aria-hidden="true"></span>
-      <h2>Expanding Our Research Agenda and Philanthropic Partnerships</h2>
-      <div class="gift">
-        <p>We are particularly delighted to conclude 2026 with a generous philanthropic gift from Fleamily, Inc. to support our research activities and the further development of the AIM-3D Lab.</p>
-        <p>This support represents a significant investment in the Lab's computational and research capabilities, enabling us to substantially scale up and accelerate our ongoing efforts to develop fundamental AI-based models and methodologies for understanding, modeling, and forecasting complex social phenomena, with applications to democracy, human development, social connectedness, and loneliness.</p>
-        <p>We extend our sincere gratitude to Fleamily for its trust in our scientific vision and commitment to supporting innovative interdisciplinary research.</p>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<footer class="close">
-  <svg id="tree" viewBox="-70 -80 140 150" aria-hidden="true"></svg>
-  <p>We sincerely thank everyone who has been part of our journey and contributed to making our first full year a success.</p>
-  <h2>Merry Christmas and Happy New Year!</h2>
-  <p>May 2027 bring new discoveries, inspiring collaborations, and new opportunities to advance our understanding of democracy and contribute to the common good.</p>
-  <p class="sig">With warmest wishes,<br>The AIM-3D Lab Team<span>University of Notre Dame</span></p>
-</footer>
-
 <script>
 (function(){
   var NS="http://www.w3.org/2000/svg";
@@ -262,10 +149,10 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
     var pts=[],k;for(k=0;k<10;k++){var r=k%2?4.2:10,an=-Math.PI/2+k*Math.PI/5;pts.push((r*Math.cos(an)).toFixed(2)+","+(-60+r*Math.sin(an)).toFixed(2));}
     el("polygon",{points:pts.join(" "),fill:C.gold},g);
   }
-  drawTree(document.getElementById("tree"),true);
+  var treeEl=document.getElementById("tree");if(treeEl)drawTree(treeEl,true);
 
   /* ---------- scene ---------- */
-  var svg=document.getElementById("scene");
+  var svg=document.getElementById("scene");if(!svg)return;
   el("rect",{x:0,y:0,width:600,height:400,fill:C.night},svg);
   var snowG=el("g",{},svg),flakes=[],seed=7;
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
@@ -327,24 +214,28 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
   var q=new URLSearchParams(location.search);
   if(q.has("frame")){document.body.className="frame";render(parseFloat(q.get("frame")),parseFloat(q.get("t")||"0"));window.__render=render;return;}
 
-  var actions=document.getElementById("actions");
+  var before=document.getElementById("before"),after=document.getElementById("after");
   var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(still){render(1,0);actions.classList.add("on");}
-  else{
-    var start=null,DUR=5200,delay=700;
-    function tick(now){
-      if(start===null)start=now+delay;
-      var p=Math.max(0,Math.min(1,(now-start)/DUR));
-      render(p,now/1000);
-      if(p>=1)actions.classList.add("on");
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-    function replay(){start=performance.now()+150;actions.classList.remove("on");}
-    document.getElementById("replay").addEventListener("click",replay);
-    svg.addEventListener("click",replay);
-    svg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();replay();}});
+  var DUR=3000,state="closed",start=0;
+  function show(){before.hidden=(state!=="closed");after.hidden=(state!=="open");svg.style.cursor=(state==="open")?"default":"pointer";}
+  function open(){
+    if(state==="closed"){ if(still){state="open";}else{state="opening";start=performance.now();} }
+    else if(state==="opening"){state="open";}            /* a second click skips to the open card */
+    show();
   }
+  function close(){state="closed";show();}
+  function tick(now){
+    var p=0;
+    if(state==="opening"){p=(now-start)/DUR;if(p>=1){p=1;state="open";show();}}
+    else if(state==="open")p=1;
+    render(0.12+0.88*p,still?0:now/1000);
+    requestAnimationFrame(tick);
+  }
+  show();requestAnimationFrame(tick);
+  svg.addEventListener("click",open);
+  svg.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  document.getElementById("open").addEventListener("click",open);
+  document.getElementById("replay").addEventListener("click",close);
 })();
 </script>
 </body>
