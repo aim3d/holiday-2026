@@ -14,7 +14,7 @@
 :root{
   --night:#0C2340; --deep:#071730; --gold:#C9A227; --gold-lt:#E6CB73;
   --snow:#F3F6FA; --paper:#FFFFFF; --ink:#14233B; --soft:#4A5A72;
-  --spruce:#1F5B45; --berry:#A6283B; --line:#D3DBE6;
+  --spruce:#2F5F8F; --berry:#2F5F8F; --line:#D3DBE6;
   --serif:"Instrument Serif","Iowan Old Style",Georgia,serif;
   --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -76,7 +76,7 @@ details .plain{margin:0 20px 12px}
 .gift{background:var(--paper);border-left:4px solid var(--spruce);padding:26px 28px 12px;border-radius:0 10px 10px 0}
 
 .close{background:var(--night);color:#fff;text-align:center;padding:72px 20px 80px}
-.close svg{width:170px;height:auto;margin:0 auto 18px;display:block}
+.close svg{width:150px;height:auto;margin:0 auto 18px;display:block}
 .close h2{color:#fff;font-size:clamp(38px,6vw,64px);margin-bottom:18px}
 .close p{max-width:56ch;margin:0 auto 16px;color:#DDE5F0}
 .close .sig{font:italic 400 24px/1.35 var(--serif);color:var(--gold-lt);margin-top:30px}
@@ -131,23 +131,19 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
   function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
   var C={night:"#0C2340",gold:"#C9A227",goldLt:"#E6CB73",liner:"#B48B1E",paper:"#F8F9FB",fold:"#E4E9F0",shade:"#D2DAE5",spruce:"#1F5B45",berry:"#A6283B",ink:"#14233B"};
 
-  /* A Christmas tree drawn as a directed graph: the lab's own subject matter. */
+  /* A snowflake drawn as a network graph: the lab's own subject matter. */
   function drawTree(g,onDark){
-    var rows=[[[0,-40]],[[-14,-18],[14,-18]],[[-28,6],[0,6],[28,6]],[[-42,30],[-14,30],[14,30],[42,30]]];
-    var edge=onDark?"#7FC8A4":C.spruce, i,j;
-    for(i=0;i<rows.length-1;i++)for(j=0;j<rows[i].length;j++){
-      var a=rows[i][j],b=rows[i+1][j],c=rows[i+1][j+1];
-      el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:edge,"stroke-width":1.6},g);
-      el("line",{x1:a[0],y1:a[1],x2:c[0],y2:c[1],stroke:edge,"stroke-width":1.6},g);
+    var edge=onDark?"#9FC3E6":"#4F7CAC",ice=onDark?"#CFE3F6":"#6FA3D0",navy=onDark?"#FFFFFF":C.night,k;
+    function P(r,a){return [r*Math.cos(a),r*Math.sin(a)];}
+    function L(a,b,w){el("line",{x1:a[0].toFixed(2),y1:a[1].toFixed(2),x2:b[0].toFixed(2),y2:b[1].toFixed(2),stroke:edge,"stroke-width":w||1.7,"stroke-linecap":"round"},g);}
+    var nodes=[];
+    for(k=0;k<6;k++){
+      var a=-Math.PI/2+k*Math.PI/3,an=a+Math.PI/3,A=P(24,a),B=P(44,a),T=P(60,a),l=P(56,a-0.3),r=P(56,a+0.3);
+      L([0,0],A);L(A,B);L(B,T);L(B,l);L(B,r);L(A,P(24,an),1.3);
+      nodes.push([A,4.4,navy],[B,4.4,ice],[T,3.2,C.gold],[l,2.6,C.gold],[r,2.6,C.gold]);
     }
-    el("line",{x1:-14,y1:30,x2:0,y2:52,stroke:edge,"stroke-width":1.6},g);
-    el("line",{x1:14,y1:30,x2:0,y2:52,stroke:edge,"stroke-width":1.6},g);
-    el("line",{x1:0,y1:-58,x2:0,y2:-40,stroke:edge,"stroke-width":1.6},g);
-    var cols=[C.berry,C.gold,onDark?"#FFFFFF":C.night],n=0;
-    rows.forEach(function(r){r.forEach(function(p){el("circle",{cx:p[0],cy:p[1],r:4.6,fill:cols[n++%3],stroke:onDark?C.night:C.paper,"stroke-width":1.2},g);});});
-    el("rect",{x:-4,y:48,width:8,height:8,rx:1.5,fill:onDark?C.goldLt:"#6B4A1E"},g);
-    var pts=[],k;for(k=0;k<10;k++){var r=k%2?4.2:10,an=-Math.PI/2+k*Math.PI/5;pts.push((r*Math.cos(an)).toFixed(2)+","+(-60+r*Math.sin(an)).toFixed(2));}
-    el("polygon",{points:pts.join(" "),fill:C.gold},g);
+    nodes.forEach(function(n){el("circle",{cx:n[0][0].toFixed(2),cy:n[0][1].toFixed(2),r:n[1],fill:n[2],stroke:onDark?C.night:"#FFFFFF","stroke-width":1.1},g);});
+    el("circle",{cx:0,cy:0,r:5.6,fill:C.gold,stroke:onDark?C.night:"#FFFFFF","stroke-width":1.1},g);
   }
   var treeEl=document.getElementById("tree");if(treeEl)drawTree(treeEl,true);
 
@@ -173,7 +169,7 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
   el("polyline",{points:[EX,EY, EX+EW/2,EY+TIP, EX+EW,EY].join(" "),fill:"none",stroke:C.shade,"stroke-width":1.2},front);
   var flapFront=el("polygon",{fill:C.fold,stroke:C.shade,"stroke-width":1.2},svg);
   var seal=el("g",{},svg);
-  el("circle",{r:15,fill:C.berry},seal);el("circle",{r:11,fill:"none",stroke:"#C9566A","stroke-width":1},seal);
+  el("circle",{r:15,fill:"#1B3A66"},seal);el("circle",{r:11,fill:"none",stroke:"#4F7CAC","stroke-width":1},seal);
   (function(){var pts=[],k;for(k=0;k<10;k++){var r=k%2?3.2:7.5,an=-Math.PI/2+k*Math.PI/5;pts.push((r*Math.cos(an)).toFixed(2)+","+(r*Math.sin(an)).toFixed(2));}el("polygon",{points:pts.join(" "),fill:C.goldLt},seal);})();
   var cardFront=el("g",{},svg);                                                 /* card once it is out */
 
@@ -181,13 +177,13 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
   var card=el("g",{},cardBack);
   el("rect",{x:-130,y:-85,width:260,height:170,rx:4,fill:"#FFFFFF",stroke:C.shade,"stroke-width":0.8},card);
   el("rect",{x:-123,y:-78,width:246,height:156,rx:2,fill:"none",stroke:C.gold,"stroke-width":0.9},card);
-  var tg=el("g",{transform:"translate(-78,4) scale(0.92)"},card);drawTree(tg,false);
+  var tg=el("g",{transform:"translate(-76,0) scale(0.64)"},card);drawTree(tg,false);
   var F="'Instrument Serif',Georgia,serif",S="'Public Sans',Arial,sans-serif";
-  el("text",{x:38,y:-26,"text-anchor":"middle","font-family":F,"font-size":26,fill:C.night},card,"Merry Christmas");
-  el("text",{x:38,y:-3,"text-anchor":"middle","font-family":F,"font-style":"italic","font-size":16.5,fill:C.berry},card,"and a Happy New Year");
-  el("line",{x1:10,y1:12,x2:66,y2:12,stroke:C.gold,"stroke-width":1},card);
-  el("text",{x:38,y:31,"text-anchor":"middle","font-family":S,"font-size":9.2,"font-weight":650,fill:C.night},card,"The AIM-3D Lab");
-  el("text",{x:38,y:44,"text-anchor":"middle","font-family":S,"font-size":7.6,fill:"#4A5A72"},card,"University of Notre Dame");
+  el("text",{x:44,y:-24,"text-anchor":"middle","font-family":F,"font-size":27,fill:C.night},card,"Happy Holidays");
+  el("text",{x:44,y:-2,"text-anchor":"middle","font-family":F,"font-style":"italic","font-size":15.5,fill:"#4F7CAC"},card,"and best wishes for 2027");
+  el("line",{x1:16,y1:12,x2:72,y2:12,stroke:C.gold,"stroke-width":1},card);
+  el("text",{x:44,y:31,"text-anchor":"middle","font-family":S,"font-size":9.2,"font-weight":650,fill:C.night},card,"The AIM-3D Lab");
+  el("text",{x:44,y:44,"text-anchor":"middle","font-family":S,"font-size":7.6,fill:"#4A5A72"},card,"University of Notre Dame");
 
   function ease(x){x=Math.max(0,Math.min(1,x));return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
   function seg(p,a,b){return ease((p-a)/(b-a));}
@@ -212,7 +208,9 @@ body.frame .cover-actions,body.frame main,body.frame .close{display:none}
   }
 
   var q=new URLSearchParams(location.search);
-  if(q.has("frame")){document.body.className="frame";render(parseFloat(q.get("frame")),parseFloat(q.get("t")||"0"));window.__render=render;return;}
+  if(q.has("frame")){document.body.className="frame";render(parseFloat(q.get("frame")),parseFloat(q.get("t")||"0"));window.__render=render;
+    window.__loop=function(u){render(0,0);flakes.forEach(function(f,i){var k=f.r>2.1?2:1,y=((f.y+430*k*u)%430)-15,x=f.x+9*Math.sin(6.2832*(1+i%2)*u+f.ph);f.node.setAttribute("cx",x.toFixed(1));f.node.setAttribute("cy",y.toFixed(1));});};
+    return;}
 
   var before=document.getElementById("before"),after=document.getElementById("after");
   var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
